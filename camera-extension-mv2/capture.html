@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>摄像头拍照助手</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #f5f7fb; color: #1e293b;
+  display: flex; flex-direction: column;
+  padding: 14px; overflow: hidden;
+}
+.stage {
+  position: relative; flex: 1; min-height: 0;
+  background: #14171f; border-radius: 10px; overflow: hidden;
+  margin-bottom: 12px;
+}
+.stage video, .stage img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.stage img { object-fit: contain; }
+.overlay {
+  position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(15, 23, 42, .68); color: #fff; font-size: 15px;
+  text-align: center; padding: 24px; line-height: 1.7;
+  transition: opacity .2s;
+}
+.overlay.error { color: #fca5a5; }
+.overlay.hidden { opacity: 0; pointer-events: none; }
+.res {
+  position: absolute; top: 10px; right: 10px;
+  background: rgba(0,0,0,.55); color: #fff; font-size: 12px;
+  padding: 3px 10px; border-radius: 12px; pointer-events: none;
+}
+.res.hidden { display: none; }
+.tools { display: flex; align-items: center; flex: 0 0 auto; margin-bottom: 12px; }
+.tools.hidden { display: none; }
+.tools .label { font-size: 13px; color: #606266; white-space: nowrap; }
+.tools select {
+  flex: 0 0 320px; height: 32px; padding: 0 8px;
+  border: 1px solid #dcdfe6; border-radius: 6px; font-size: 13px; color: #606266;
+  background: #fff;
+}
+.tools > *:not(:first-child) { margin-left: 10px; }
+.actions { display: flex; justify-content: center; flex: 0 0 auto; margin-bottom: 10px; }
+.actions > *:not(:first-child) { margin-left: 10px; }
+.btn {
+  min-width: 110px; padding: 10px 20px;
+  border: 1px solid #dcdfe6; background: #fff; color: #1e293b;
+  border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 500;
+  font-family: inherit; transition: all .15s ease;
+}
+.btn:hover:not(:disabled) { border-color: #94a3b8; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn.primary { background: #2f6bff; border-color: #2f6bff; color: #fff; }
+.btn.primary:hover:not(:disabled) { background: #1f57e0; }
+.hint {
+  flex: 0 0 auto; text-align: center; font-size: 12px;
+  color: #94a3b8; line-height: 1.6; min-height: 18px; margin: 0;
+}
+.hint.error { color: #f56c6c; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <video id="video" autoplay playsinline muted></video>
+    <img id="photo" class="hidden" alt="拍摄结果">
+    <div id="overlay" class="overlay">正在启动摄像头…</div>
+    <div id="res" class="res hidden"></div>
+  </div>
+  <div id="deviceRow" class="tools hidden">
+    <span class="label">选择摄像头</span>
+    <select id="deviceSelect"></select>
+    <button id="btnRefresh" class="btn" style="min-width:auto;padding:8px 16px;">刷新设备</button>
+  </div>
+  <div class="actions">
+    <button id="btnStart" class="btn hidden">启动摄像头</button>
+    <button id="btnCapture" class="btn primary hidden">拍 照</button>
+    <button id="btnRetake" class="btn hidden">重 拍</button>
+    <button id="btnUse" class="btn primary hidden" disabled>使用照片</button>
+    <button id="btnCancel" class="btn">取 消</button>
+  </div>
+  <p id="hint" class="hint"></p>
+  <script src="capture.js"></script>
+</body>
+</html>

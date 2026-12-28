@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "档案系统摄像头拍照助手",
+  "version": "1.0.0",
+  "description": "为内网档案系统提供摄像头拍照能力：在扩展安全上下文中调用摄像头拍照，并把照片回传给业务页面。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "档案系统摄像头拍照助手"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": ["storage"]
+}
